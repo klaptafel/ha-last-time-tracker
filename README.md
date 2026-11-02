@@ -1,5 +1,5 @@
 [![Made for Home Assistant](https://img.shields.io/badge/Made%20for-Home%20Assistant-blue?style=for-the-badge&logo=homeassistant)](https://www.home-assistant.io/)
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![marketplace_badge](https://img.shields.io/badge/Marketplace-Custom-orange.svg?style=for-the-badge)](https://contributors.home-assistant.io/marketplace/)
 
 # Last Time Tracker: Home Assistant integration
 
@@ -28,11 +28,11 @@ Each thing you want to track is called a **topic**. Create one, and it becomes i
 
 ## Installation
 
-This integration isn't in the HACS default store yet, so add it as a custom repository.
+This integration isn't in the Marketplace catalog yet, so add it as a custom repository.
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=klaptafel&repository=ha-last-time-tracker&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=klaptafel&repository=ha-last-time-tracker&category=integration)
 
-1. In HACS, add `https://github.com/klaptafel/ha-last-time-tracker` as a custom repository
+1. In the Marketplace, add `https://github.com/klaptafel/ha-last-time-tracker` as a custom repository
    (category: Integration).
 2. Install "Last Time Tracker" and restart Home Assistant.
 
