@@ -1,7 +1,7 @@
 {
   "domain": "last_time_tracker",
   "name": "Last Time Tracker",
-  "version": "1.0.0",
+  "categories": ["helpers.store_value"],
   "codeowners": ["@klaptafel"],
   "config_flow": true,
   "dependencies": [],
@@ -9,5 +9,6 @@
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/klaptafel/ha-last-time-tracker/issues",
-  "requirements": []
+  "requirements": [],
+  "version": "1.0.0"
 }

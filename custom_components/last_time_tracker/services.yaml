@@ -15,8 +15,6 @@ log_event:
     entity:
       domain: sensor
       integration: last_time_tracker
-    device:
-      integration: last_time_tracker
   fields:
     note:
       required: false
@@ -32,15 +30,11 @@ delete_last_event:
     entity:
       domain: sensor
       integration: last_time_tracker
-    device:
-      integration: last_time_tracker
 
 edit_event:
   target:
     entity:
       domain: sensor
-      integration: last_time_tracker
-    device:
       integration: last_time_tracker
   fields:
     event_id:
@@ -60,8 +54,6 @@ delete_event:
   target:
     entity:
       domain: sensor
-      integration: last_time_tracker
-    device:
       integration: last_time_tracker
   fields:
     event_id:

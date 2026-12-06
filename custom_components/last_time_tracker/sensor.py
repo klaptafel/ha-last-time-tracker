@@ -81,7 +81,7 @@ class LastTimeTrackerBaseSensor(SensorEntity):
         self.hass = hass
         self._entry_id = entry.entry_id
         self._data = entry.runtime_data
-        self._attr_device_info = build_device_info(entry.entry_id, name)
+        self._attr_device_info = build_device_info(hass, entry.entry_id, name)
 
     def _get_history(self) -> list:
         return self._data.get_history(self._entry_id)

@@ -38,7 +38,7 @@ class LogNowButton(ButtonEntity):
         self._data = entry.runtime_data
         self._attr_unique_id = f"{entry.entry_id}_log_now"
         self._attr_icon = icon
-        self._attr_device_info = build_device_info(entry.entry_id, name)
+        self._attr_device_info = build_device_info(hass, entry.entry_id, name)
 
     async def async_press(self) -> None:
         """Log the current datetime without a note."""

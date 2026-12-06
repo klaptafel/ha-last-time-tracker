@@ -5,12 +5,16 @@ import logging
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
+from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN, PLATFORMS
 from .data import LastTimeTrackerConfigEntry, LastTimeTrackerData
 from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -26,7 +30,25 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     but this domain-wide dict either."""
     data = LastTimeTrackerData(hass)
     await data.async_load()
-    hass.data[DOMAIN] = {"data": data, "entity_map": {}}
+    # sw_version/configuration_url for every topic's own device_info (see
+    # data.py's own build_device_info) -- fetched once here, not per-topic,
+    # same reasoning ha-update-manager's own device.py already documents:
+    # a version/doc-link only actually changes across a reload anyway,
+    # exactly when this whole dict is rebuilt. `documentation` is
+    # manifest.json's own field (confirmed against HA core's own
+    # loader.py: `Integration.documentation` returns
+    # `self.manifest.get("documentation")`), used as the device info
+    # page's own "Visit" link since, unlike ha-update-manager, this
+    # integration has no sidebar panel of its own to link to instead --
+    # direct user feedback, 2026-08-07: "Visit kan in veel gevallen de
+    # GitHub repo zijn".
+    integration = await async_get_integration(hass, DOMAIN)
+    hass.data[DOMAIN] = {
+        "data": data,
+        "entity_map": {},
+        "sw_version": str(integration.version),
+        "configuration_url": integration.documentation,
+    }
     await async_setup_services(hass)
     return True
 

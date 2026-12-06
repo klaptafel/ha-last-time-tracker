@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.storage import Store
@@ -61,13 +62,25 @@ def topic_icon(entry: ConfigEntry) -> str:
     return entry.options.get(CONF_ICON) or entry.data.get(CONF_ICON, DEFAULT_ICON)
 
 
-def build_device_info(entry_id: str, name: str) -> DeviceInfo:
-    """Build the shared per-topic device (one device per topic, not per entity)."""
+def build_device_info(hass: HomeAssistant, entry_id: str, name: str) -> DeviceInfo:
+    """Build the shared per-topic device (one device per topic, not per entity).
+
+    entry_type=SERVICE -- this is a virtual device (a tracked "topic"), not
+    physical hardware, same reasoning as ha-update-manager's own device.py.
+    sw_version/configuration_url come from hass.data[DOMAIN] (see
+    __init__.py's own async_setup docstring for why they're fetched once
+    there rather than here) -- direct user feedback, 2026-08-07: 'Dit info
+    blok gebruiken (incl visit link) vind ik belangrijk. Voor alle
+    integraties en ook voor nieuwere.'"""
+    domain_data = hass.data[DOMAIN]
     return DeviceInfo(
         identifiers={(DOMAIN, entry_id)},
         name=name,
         manufacturer="Last Time Tracker",
         model="Topic",
+        entry_type=DeviceEntryType.SERVICE,
+        sw_version=domain_data["sw_version"],
+        configuration_url=domain_data["configuration_url"],
     )
 
 
